@@ -170,4 +170,79 @@ Troubleshooting
 Ensure all environment variables are set.
 Check API rate limits for Reddit/Twitter.
 If models fail to load, verify model paths in `models/` directory.
+
 For dashboard issues, ensure Streamlit is installed and ports are free.
+
+
+
+
+Project Log 
+This is a short log. It lists the main steps, the problems I had.
+1. Data collection
+I collected Reddit posts using reddit_collection.py. I searched subreddits
+apple, teslamotors, technology, and android for keywords battery, service,
+performance, price, design, durability, support.
+I added a rate limiter and random delays so I would not hit Reddit limits. I
+saved progress files like reddit_progress_*.csv and final
+reddit_full_data.csv.
+2. Data merge
+I merged Reddit and Twitter data using create_simple_combined_data.py
+and merge_twitter_reddit.py.
+Twitter ids were prefixed with tw_ to avoid duplicate ids.
+3. Verification and cleaning
+I ran step2.4.py to remove duplicates, filter to English, and drop very short
+posts. After cleaning I had about 2,366 rows saved in verified_data.csv.
+4. Text preprocessing
+I ran step2.5.py to remove urls, lowercase, tokenize, lemmatize, and drop
+short words and stop words.
+The cleaned data is preprocessed_data.csv.
+5. Aspect labeling
+1
+Project Log
+I used step2.6.py and OpenAI GPT 4o mini to extract up to five aspects and
+a sentiment for each.
+I limited text to 200 characters and used a short prompt to control cost. I
+processed in small batches and saved the batch files like
+labeled_batch_50_rows.csv and final labeled_data_openai.csv.
+Problems in labeling
+The API sometimes returned malformed JSON or included markdown fences.
+I tried to fix these responses automatically by stripping fences and closing
+braces, and I saved partial results when needed.
+I also hit rate limits sometimes. I added retry logic and small sleeps to handle
+that.
+6. EDA outputs
+I used step3.0.py to produce aspect frequency charts, sentiment
+distribution, and a word cloud. Files: fig_aspect_frequencies.png,
+fig_sentiment_distribution.png, fig_word_cloud.png,
+eda_stats.csv.
+7. Model training
+I fine tuned BERT and RoBERTa. The training used learning rate 2e-5, batch
+size 16, and seven epochs.
+Model files are in bert_finetuned_model_optimized/ and
+roberta_finetuned_model_optimized/.
+8. Inference and evaluation
+I ran inference and saved CSVs like bert_inference_results.csv and
+roberta_inference_output/roberta_inference_results.csv.
+I created confusion matrices for each model and a performance summary in
+model_performance_summary.csv.
+9. Environment problems I faced
+2
+Project Log
+On Windows the PyTorch import failed with a missing DLL error and
+suggested installing the Microsoft Visual C++ redistributable. This was a
+system level issue and stopped me from running PyTorch until the
+redistributable is installed or the code runs in WSL or Linux.
+10. How I made work safe
+I saved progress often. I used small batches and manual checks before
+processing everything. I kept a clear list of output files for evidence in the
+viva.
+Files to show as proof in viva
+reddit_full_data.csv, tweeter-data.csv, reddit_progress_*.csv
+verified_data.csv, preprocessed_data.csv
+labeled_data_openai.csv, labeled_batch_50_rows.csv
+fig_aspect_frequencies.png, fig_sentiment_distribution.png,
+fig_word_cloud.png, eda_stats.csv
+bert_finetuned_model_optimized/,
+roberta_finetuned_model_optimized/, bert_inference_results.csv,
+roberta_inference_output/roberta_inference_results.csv,
+model_performance_summary.csv

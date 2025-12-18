@@ -1,17 +1,17 @@
-# Sentiment Analysis Project
+Sentiment Analysis Project
 
 This project is a real-time brand perception analysis system that collects data from Reddit and Twitter (X), performs sentiment analysis using BERT and RoBERTa models on various aspects (e.g., battery, camera, performance), and provides APIs for inference, statistics, and a dashboard for visualization.
 
-## Features
+Features
 
-- Real-time data collection from Reddit and Twitter
-- Aspect-based sentiment analysis using fine-tuned BERT and RoBERTa models
-- APIs for inference, stats, and data fetching
-- Streamlit dashboard for visualizing brand sentiment reports
-- Support for brands like Apple, Samsung, Tesla, Google
-- Smart neutral-to-negative sentiment correction for pain points
+Real-time data collection from Reddit and Twitter
+Aspect-based sentiment analysis using fine-tuned BERT and RoBERTa models
+APIs for inference, stats, and data fetching
+Streamlit dashboard for visualizing brand sentiment reports
+Support for brands like Apple, Samsung, Tesla, Google
+Smart neutral-to-negative sentiment correction for pain points
 
-## Installation
+Installation
 
 1. Clone the repository:
    ```bash
@@ -35,9 +35,9 @@ This project is a real-time brand perception analysis system that collects data 
 
 5. Set up environment variables for Reddit and Twitter APIs (create a `.env` file with credentials).
 
-## Usage
+ Usage
 
-### Starting the Services
+ Starting the Services
 
 To run the full system, start the following services in separate terminals:
 
@@ -73,19 +73,19 @@ To run the full system, start the following services in separate terminals:
    ```
    Opens the Streamlit dashboard at http://localhost:8501.
 
-### API Endpoints
+ API Endpoints
 
-- **Stats API** (http://localhost:8004):
-  - `GET /api/apple` - Apple brand report
-  - `GET /api/samsung` - Samsung brand report
-  - `GET /api/tesla` - Tesla brand report
-  - `GET /api/google` - Google brand report
-  - `GET /` - API status
+Stats API** (http://localhost:8004):
+  `GET /api/apple` Apple brand report
+  `GET /api/samsung` Samsung brand report
+  `GET /api/tesla` Tesla brand report
+  `GET /api/google` Google brand report
+  `GET /` API status
 
-- **Inference API** (check api_backend.py for port, likely 8000 or similar):
-  - Endpoints for sentiment inference on text data.
+Inference API(check api_backend.py for port, likely 8000 or similar):
+Endpoints for sentiment inference on text data.
 
-## Project Structure
+Project Structure
 
 ```
 final_submission/
@@ -117,30 +117,30 @@ final_submission/
     └── ...
 ```
 
-## Data Collection
+Data Collection
 
-- **Reddit**: Collects posts from subreddits like r/apple, r/teslamotors, etc., based on keywords and post types (hot, new, top, search).
-- **Twitter**: Fetches tweets related to brands and aspects.
-- Data is stored in SQLite database (`reddit_sentiment_realtime.db`) for real-time analysis.
+Reddit: Collects posts from subreddits like r/apple, r/teslamotors, etc., based on keywords and post types (hot, new, top, search).
+Twitter: Fetches tweets related to brands and aspects.
+Data is stored in SQLite database (`reddit_sentiment_realtime.db`) for real-time analysis.
 
-## Model Inference
+Model Inference
 
-- Uses BERT and RoBERTa models for aspect-based sentiment analysis.
-- Supports 27 aspects: battery, camera, performance, display, etc.
-- Includes smart correction to convert neutral sentiments to negative for pain points.
+Uses BERT and RoBERTa models for aspect-based sentiment analysis.
+Supports 27 aspects: battery, camera, performance, display, etc.
+Includes smart correction to convert neutral sentiments to negative for pain points.
 
-## Requirements
+Requirements
 
 See `requirements.txt` for the full list. Key packages include:
-- fastapi, uvicorn (APIs)
-- streamlit (dashboard)
-- transformers, torch (models)
-- praw (Reddit API)
-- tweepy (Twitter API, assumed)
-- pandas, numpy (data processing)
-- altair, plotly (visualization)
+fastapi, uvicorn (APIs)
+streamlit (dashboard)
+transformers, torch (models)
+praw (Reddit API)
+tweepy (Twitter API, assumed)
+pandas, numpy (data processing)
+altair, plotly (visualization)
 
-## Environment Variables
+Environment Variables
 
 Create a `.env` file with:
 ```
@@ -151,23 +151,23 @@ REDDIT_USERNAME=your_username
 REDDIT_PASSWORD=your_password
 TWITTER_API_KEY=your_api_key
 TWITTER_API_SECRET=your_api_secret
-# Add other Twitter credentials as needed
+ Add other Twitter credentials as needed
 ```
 
-## Contributing
+Contributing
 
 1. Fork the repository.
 2. Create a feature branch.
 3. Make changes and test.
 4. Submit a pull request.
 
-## License
+License
 
-This project is for educational purposes. Check individual licenses for dependencies.
+This project is for my educational project.
 
-## Troubleshooting
+Troubleshooting
 
-- Ensure all environment variables are set.
-- Check API rate limits for Reddit/Twitter.
-- If models fail to load, verify model paths in `models/` directory.
-- For dashboard issues, ensure Streamlit is installed and ports are free.
+Ensure all environment variables are set.
+Check API rate limits for Reddit/Twitter.
+If models fail to load, verify model paths in `models/` directory.
+For dashboard issues, ensure Streamlit is installed and ports are free.

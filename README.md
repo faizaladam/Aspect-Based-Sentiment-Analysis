@@ -15,7 +15,7 @@ Installation
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone <repositoryurl>
    cd final_submission
    ```
 
@@ -25,8 +25,8 @@ Installation
    ```
 
 3. Activate the virtual environment:
-   - On Windows: `.\venv\Scripts\activate`
-   - On macOS/Linux: `source venv/bin/activate`
+   On Windows: `.\venv\Scripts\activate`
+   On macOS/Linux: `source venv/bin/activate`
 
 4. Install the required packages:
    ```bash
@@ -41,33 +41,33 @@ Installation
 
 To run the full system, start the following services in separate terminals:
 
-1. **Inference API** (api_backend.py):
+1. Inference API (api_backend.py):
    ```bash
    python api_backend.py
    ```
    This provides endpoints for brand sentiment reports.
 
-2. **Twitter Fetcher** (twitter_fetcher.py):
+2. Twitter Fetcher (twitter_fetcher.py):
    ```bash
    python twitter_fetcher.py
    ```
    To start fetching: Hit the start endpoint (check the code for the URL).
    To stop fetching: Hit the stop endpoint.
 
-3. **Reddit Fetcher** (src_code/reddit_collection.py):
+3. Reddit Fetcher (src_code/reddit_collection.py):
    ```bash
    python src_code/reddit_collection.py
    ```
    To start fetching: Hit the start endpoint.
    To stop fetching: Hit the stop endpoint.
 
-4. **Stats API** (stats_api.py):
+4. Stats API (stats_api.py):
    ```bash
    uvicorn stats_api:app --host 0.0.0.0 --port 8004 --reload
    ```
    Provides statistical endpoints for brand analysis.
 
-5. **Dashboard** (dashboard_fixed.py):
+5. Dashboard (dashboard_fixed.py):
    ```bash
    streamlit run dashboard_fixed.py
    ```
@@ -75,7 +75,7 @@ To run the full system, start the following services in separate terminals:
 
  API Endpoints
 
-Stats API** (http://localhost:8004):
+Stats API (http://localhost:8004):
   `GET /api/apple` Apple brand report
   `GET /api/samsung` Samsung brand report
   `GET /api/tesla` Tesla brand report
@@ -246,3 +246,4 @@ bert_finetuned_model_optimized/,
 roberta_finetuned_model_optimized/, bert_inference_results.csv,
 roberta_inference_output/roberta_inference_results.csv,
 model_performance_summary.csv
+

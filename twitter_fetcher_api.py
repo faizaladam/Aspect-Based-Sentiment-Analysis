@@ -50,6 +50,7 @@ SENTIMENT_MODIFIERS = [
 # ===============================
 class FetcherStatus(BaseModel):
     is_running: bool
+    service_discontinued: bool = False
     last_fetch: Optional[str]
     total_posts: int
 
@@ -84,6 +85,7 @@ class XFetcherService:
         self.init_database()
         self.processed_posts = set()
         self.is_running = False
+        self.service_discontinued = False
         self.last_fetch_time = None
         self.fetcher_thread = None
 
@@ -170,6 +172,11 @@ class XFetcherService:
             try:
                 time.sleep(3)
                 resp = requests.get(self.base_url, headers=headers, params=params, timeout=40)
+                if resp.status_code == 410 and resp.json().get("code") == "service_discontinued":
+                    self.service_discontinued = True
+                    self.is_running = False
+                    print("[X] TwitterAPI.io permanently discontinued (410). Stopping X polling.")
+                    break
                 if resp.status_code == 429:
                     print(f"[X {brand.upper()}] Rate limit. Wait 30s...")
                     time.sleep(30)
@@ -196,6 +203,8 @@ class XFetcherService:
         now_aware = datetime.now(timezone.utc)
 
         for brand in BRANDS:
+            if self.service_discontinued:
+                break
             brand_terms = BRAND_KEYWORDS[brand]
             all_tweets = self.fetch_brand_tweets(brand, brand_terms)
 
@@ -253,8 +262,11 @@ class XFetcherService:
         print("X fetcher v3.5 started — TECH-RELEVANT ONLY")
         while self.is_running:
             try:
-                self.last_fetch_time = datetime.now(timezone.utc)
+                started = datetime.now(timezone.utc)
                 cnt = self.fetch_and_process_tweets()
+                if self.service_discontinued:
+                    return
+                self.last_fetch_time = started
                 print(f"[{self.last_fetch_time.strftime('%H:%M:%S')}] {cnt} TECH-RELEVANT X posts saved")
                 time.sleep(300)
             except Exception as e:
@@ -262,7 +274,7 @@ class XFetcherService:
                 time.sleep(60)
 
     def start_fetching(self) -> bool:
-        if not self.is_running:
+        if not self.is_running and not self.service_discontinued:
             self.is_running = True
             self.fetcher_thread = threading.Thread(target=self.run_continuous_fetching, daemon=True)
             self.fetcher_thread.start()
@@ -281,6 +293,7 @@ class XFetcherService:
         conn.close()
         return {
             "is_running": self.is_running,
+            "service_discontinued": self.service_discontinued,
             "last_fetch": self.last_fetch_time.isoformat() if self.last_fetch_time else None,
             "total_posts": total
         }
@@ -316,6 +329,8 @@ async def status():
 
 @app.post("/start")
 async def start():
+    if fetcher_service.service_discontinued:
+        return {"status": "service_discontinued"}
     return {"status": "started"} if fetcher_service.start_fetching() else {"status": "already_running"}
 
 @app.post("/stop")
